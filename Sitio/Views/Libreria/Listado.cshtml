@@ -43,9 +43,10 @@
         
        
         <td>
-            @Html.ActionLink("Consultar", "Consultar", new { pRut= item.RUT }, new { @class = "btn btn-consultar" }) 
-            @Html.ActionLink("Modificar", "Modificar", new { pRut = item.RUT }, new { @class = "btn btn-modificar" }) 
+            @Html.ActionLink("Consultar", "Consultar", new { pRut = item.RUT }, new { @class = "btn btn-consultar" })
+            @Html.ActionLink("Modificar", "Modificar", new { pRut = item.RUT }, new { @class = "btn btn-modificar" })
             @Html.ActionLink("Eliminar", "Eliminar", new { pRut = item.RUT }, new { @class = "btn btn-eliminar" })
+            @Html.ActionLink("Ver solicitudes", "ListadoSolicitudesXLibreria", new { pRut = item.RUT }, new { @class = "btn btn-consultar" })
         </td>
     </tr>
 }

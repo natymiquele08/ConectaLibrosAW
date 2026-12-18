@@ -15,8 +15,7 @@ namespace Logica
             if (pSolicitud is null)
                 throw new Exception("Debe ingresar una solicitud");
                      
-            else
-                PersistenciaSolicitud.Agregar(pSolicitud);
+            
 
             return PersistenciaSolicitud.Agregar(pSolicitud);
         }

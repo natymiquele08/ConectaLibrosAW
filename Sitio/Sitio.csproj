@@ -127,6 +127,7 @@
     <Content Include="Views\Solicitud\Agregar.cshtml" />
     <Content Include="Views\Editorial\LibrosEditorial.cshtml" />
     <Content Include="Views\Editorial\SolicitudesXEditorial.cshtml" />
+    <Content Include="Views\Libreria\ListadoSolicitudesXLibreria.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

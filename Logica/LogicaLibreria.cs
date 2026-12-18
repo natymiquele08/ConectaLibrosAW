@@ -45,6 +45,9 @@ namespace Logica
                 PersistenciaLibreria.Eliminar(pLibreria);
         }
 
+        //listado solicitudes x libreria
+        public static List<Solicitud> ListadoSolicitudesXlibreria(string pRUT) => PersistenciaLibreria.ListadoSolicitudesPorLibreria(pRUT);
+
 
 
     }

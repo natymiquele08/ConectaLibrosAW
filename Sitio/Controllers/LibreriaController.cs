@@ -155,6 +155,35 @@ namespace Sitio.Controllers
             }
         }
 
+        //Listado solicitudes x libreria
+        public ActionResult ListadoSolicitudesXLibreria(string pRUT)
+        {
+            List<Solicitud> lista = new List<Solicitud>();
+            try
+            {
+                if (string.IsNullOrEmpty(pRUT))
+                    return RedirectToAction("Listado", "Libreria");
+
+                Libreria unaLib = LogicaLibreria.BuscarLibreria(pRUT);
+
+                if (unaLib == null)
+                    throw new Exception("No existe una libreria con ese RUT");
+
+                ViewBag.RUTLibreria = unaLib.NombreLibreria;
+
+                lista = LogicaLibreria.ListadoSolicitudesXlibreria(pRUT);
+
+                if (lista.Count == 0)
+                    ViewBag.Mensaje = "La libreria no cuenta con solicitudes";
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Mensaje = ex.Message;
+                ViewBag.RUTLibreria = "Desconocido";
+            }
+            return View(lista);
+        }
+
 
     }
 }
