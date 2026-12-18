@@ -1,0 +1,67 @@
+﻿@model EntidadesCompartidas.Libreria
+
+
+<h2>Eliminar Libreria</h2>
+<p>@ViewBag.Mensaje</p>
+
+<div>
+    @Html.ActionLink("Volver al listado", "Listado", null, new { @class = "btn btn-volverListado" })
+</div>
+
+<h4 style="color: #B42318">¿Está seguro que desea eliminar esta libreria?</h4>
+<div>
+
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.RUT)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.RUT)
+        </dd>
+
+        <dt>
+            @("Nombre Libreria")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NombreLibreria)
+        </dd>
+
+        <dt>
+            @("Direccion")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DireccionLibreria)
+        </dd>
+
+        <dt>
+            @("Ciudad")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CiudadLibreria)
+        </dd>
+
+        <dt>
+            @("Telefono")
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TelefonoLibreria)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.RUT)
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Eliminar" class="btn btn-eliminar" />
+        </div>
+    }
+</div>

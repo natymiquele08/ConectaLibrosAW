@@ -124,6 +124,7 @@ namespace Sitio.Controllers
 
 
         //eliminar autor
+        [HttpGet]
         public ActionResult Eliminar(string pCodigoInternoAutor = null)
         {
             try

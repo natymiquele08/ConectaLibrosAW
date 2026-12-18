@@ -251,6 +251,20 @@ GO
 exec ListadoEditoriales
 go
 
+--BuscarEditorial
+create or alter proc BuscarEditorial
+@NombreEditorial varchar(20)
+as
+begin
+	select * from Editoriales where NombreEditorial = @NombreEditorial
+end
+go
+
+exec BuscarEditorial 'Editorial En Papel'
+go
+
+
+
 --Libros de las editoriales
 create or alter proc LibrosEditoriales
 @NombreEditorial  varchar(20)
@@ -265,6 +279,7 @@ go
 
 exec LibrosEditoriales'Editorial En Papel'
 go
+
 
 
 
@@ -459,6 +474,33 @@ else if @retorno = -4
 else if @retorno = -5
     print 'Ocurrio un error al ingresar el libro';
 go
+
+--Listar Libro
+create or alter proc ListadoLibro
+as
+begin 
+	select *
+	from Libros
+end
+go
+
+exec ListadoLibro
+go
+
+--Buscar Libro
+create or alter proc BuscarLibro
+@ISBNLibro varchar(13)
+as
+begin
+    select * 
+	from Libros 
+	where ISBNLibro = @ISBNLibro
+end
+go
+
+exec BuscarLibro '11225588'
+go
+
 
 
 --D) Agregar solicitud

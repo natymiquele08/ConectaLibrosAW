@@ -9,13 +9,13 @@
     </div>
 
     <div>
-        <p>
+        <p class="btn-agregar">
             
-            @Html.ActionLink("+ Agregar Autor", "Agregar", null, new {@class="btn btn-primary"})
+            @Html.ActionLink("+ Agregar Autor", "Agregar", null, new {@class="btn"})
         </p>
     </div>
 </div>
-<table class="table">
+<table class="table table-crud">
     <tr>
         <th> 
             @("Codigo")
@@ -24,7 +24,9 @@
              @("Nombre")
         </th>
        <!--Saque la fecha de nacimiento, para que se vea solo en "Consultar"-->
-        <th></th>
+        <th>
+            @("Acciones")
+        </th>
     </tr>
 
 @foreach (var item in Model) {
@@ -37,9 +39,9 @@
         </td>
         
         <td>
-            @Html.ActionLink("Consultar", "Consultar", new { pCodigoInternoAutor = item.CodigoInternoAutor }, new {@class= "btn btn-success" }) 
-            @Html.ActionLink("Modificar", "Modificar", new { pCodigoInternoAutor = item.CodigoInternoAutor }, new { @class = "btn btn-info"  }) 
-            @Html.ActionLink("Eliminar", "Eliminar", new { pCodigoInternoAutor = item.CodigoInternoAutor }, new { @class = "btn btn-danger"  })
+            @Html.ActionLink("Consultar", "Consultar", new { pCodigoInternoAutor = item.CodigoInternoAutor }, new {@class= "btn btn-consultar" }) 
+            @Html.ActionLink("Modificar", "Modificar", new { pCodigoInternoAutor = item.CodigoInternoAutor }, new { @class = "btn btn-modificar" }) 
+            @Html.ActionLink("Eliminar", "Eliminar", new { pCodigoInternoAutor = item.CodigoInternoAutor }, new { @class = "btn btn-eliminar" })
         </td>
     </tr>
 }

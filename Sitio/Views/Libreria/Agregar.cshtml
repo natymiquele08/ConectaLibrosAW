@@ -2,9 +2,10 @@
 
 
 <h2>Agregar Libreria</h2>
+<p>@ViewBag.Mensaje</p>
 
 <div>
-    @Html.ActionLink("Volver al listado", "Listado")
+    @Html.ActionLink("Volver al listado", "Listado", null, new { @class = "btn btn-volverListado" })
 </div>
 
 @using (Html.BeginForm())
@@ -57,7 +58,7 @@
 
         <div class="form-group">
             <div class="col-md-offset-2 col-md-10">
-                <input type="submit" value="Crear" class="btn btn-info" />
+                <input type="submit" value="Crear" class="btn btn-agregar" />
             </div>
         </div>
     </div>

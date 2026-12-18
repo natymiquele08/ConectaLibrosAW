@@ -1,0 +1,64 @@
+﻿@model IEnumerable<EntidadesCompartidas.Libro>
+
+
+<h2>Libros de @ViewBag.NombreEditorial</h2>
+<p>@ViewBag.Mensaje</p>
+
+<p>@Html.ActionLink("Volver a las editoriales", "Listado", "Editorial", new { @class = "btn btn-volverListado" })</p>
+
+@if (Model.Any())
+{
+    <table class="table">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.ISBN)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NombreLibro)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Resenia)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Genero)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.StockActual)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Aut.NombreAutor)
+            </th>
+           
+            
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ISBN)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.NombreLibro)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Resenia)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Genero)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.StockActual)
+                </td>
+
+                <td>@Html.DisplayFor(modelItem => item.Aut.NombreAutor) </td>
+
+
+
+            </tr>
+        }
+
+    </table>
+
+}
+

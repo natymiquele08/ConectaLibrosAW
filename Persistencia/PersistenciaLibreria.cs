@@ -188,5 +188,45 @@ namespace Persistencia
         }
 
 
+        //Eliminar libreria
+        public static void Eliminar(Libreria pLibreria)
+        {
+            SqlConnection oConexion = new SqlConnection(Conexion.STR);
+            SqlCommand oComando = new SqlCommand("EliminarLibreria", oConexion);
+            oComando.CommandType = CommandType.StoredProcedure;
+            oComando.Parameters.AddWithValue("@RUTLibrerias", pLibreria.RUT);
+
+            //retorno
+            SqlParameter oRetorno = new SqlParameter("@Retorno", SqlDbType.Int);
+            oRetorno.Direction = ParameterDirection.ReturnValue;
+            oComando.Parameters.Add(oRetorno);
+
+            try
+            {
+
+                oConexion.Open();
+                oComando.ExecuteNonQuery();
+                int resultado = Convert.ToInt32(oRetorno.Value);
+
+                if (resultado == -1)
+                    throw new Exception("No existe la libreria a eliminar");
+                else if (resultado == -2)
+                    throw new Exception("No se puede eliminar porque tiene solicitudes asociados");
+                else if (resultado == -3)
+                    throw new Exception("No se pudo eliminar. Ocurrio un error inesperado");
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Error: " + ex.Message);
+
+            }
+            finally
+            {
+                oConexion.Close();
+
+
+            }
+        }
+
     }
 }

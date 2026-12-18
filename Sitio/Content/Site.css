@@ -4,7 +4,7 @@
 }
 
 body {
-    padding-top: 50px;
+    padding-top: 80px;
     padding-bottom: 20px;
     
 }
@@ -37,13 +37,6 @@ textarea {
     margin: 30px auto; 
 }
 
-/*botones de agregar*/
-/*.btn-agregar {
-    border: solid;
-    padding: 10px;
-    border-color: blue;
-    border-radius: 20px;
-}*/
 
 /*DIV de cabezal de los CRUD*/
 .container-titulo-crud {
@@ -52,12 +45,139 @@ textarea {
     align-items: center;   
     padding-bottom: 15px
 }
-/*h5 "CONECTALIBROS"*/
+
+/*titulo CONECTALIBROS en CRUD*/
 .titulo-crud {
-    color: darkblue;
+    color: #1a3d38;
+}
+
+/*h5 "CONECTALIBROS"*/
+.card-title {
+    color: #1a3d38;
     font-weight: bold;
 }
 
 
+/*Barra superior: color background*/
+.barra-superior{
+    background-color: #1a3d38;
+    padding: 10px;
+   
+}
 
+
+/*Barra superior: botones del menu*/
+.barra-superior .nav-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin: 1px;
+        padding: 1px;
+        list-style: none; /*sacar el punto de lista de los links*/
+        border-bottom: none;
+    }
+
+
+ /*Estilo de los botones del navbar*/
+.barra-superior .nav-tabs > li > a {
+        display: block;
+        padding: 8px 18px;
+        color: #ffffff;
+        background-color: rgba(255, 255, 255, 0.08); /*fondo transparente de los botones*/
+        border: 1px solid rgba(255, 255, 255, 0.22); /*borde de los botones*/
+        border-radius: 100px; /*borde redondeado*/
+        text-decoration: none; /*sacar el subrayado de los links*/
+        transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+
+/*hover y focus*/
+ .barra-superior .nav-tabs > li > a:hover,
+ .barra-superior .nav-tabs > li > a:focus {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+
+
+/*pestanias activas*/
+.barra-superior .nav-tabs > li.active > a,
+.barra-superior .nav-tabs > li.active > a:hover,
+.barra-superior .nav-tabs > li.active > a:focus {
+    color: #1a3d38;
+    font-weight: 600;
+    background-color: #ffffff;
+    border-color: #ffffff;
+          
+}
+
+/*boton agregar autor y agregar libreria */
+.btn-agregar > a.btn {
+    background-color: #286454;
+    color: white;
+    border-radius: 8px;
+    border: none;
+    padding: 15px;
+    
+}
+
+
+/*botones de CRUD*/
+.btn-consultar {
+    background-color: #E8F0EA;
+    color: #286454;
+    border-radius: 8px;
+    margin: 0 15px 0 0;
+    
+}
+
+.btn-modificar {
+    background-color: #ffff;
+    border: solid 1px #DDDAD0 ;
+    color: #286454;
+    border-radius: 8px;
+    margin: 0px 10px 0px 10px;
+}
+
+.btn-eliminar {
+    background-color: #ffff;
+    border: solid 1px #F0C9C5;
+    color: #B42318;
+    border-radius: 8px;
+    margin: 0px 10px 0px 10px;
+}
+
+
+/*boton de volver al listado (aplica a todos)*/
+.btn-volverListado {
+    background-color: #E8F0EA;
+    color: #286454;
+    border-radius: 8px;
+    border: none;
+    padding: 10px;
+}
+
+
+/*Ventana de exito: libro y solicitud*/
+.container-msjCorrecto {
+    background-color: #E8F0EA;
+    border-radius:10px;
+    padding: 10px;
+    width: fit-content;
+}
+
+/*Ventana de error: libro y solicitud*/
+.container-msjError {
+    background-color: #E8F0EA;
+    border-radius: 10px;
+    padding: 10px;
+    width: fit-content;
+    margin-bottom:20px;
+}
+
+.msj-error{
+    color: #B42318;
+}
 

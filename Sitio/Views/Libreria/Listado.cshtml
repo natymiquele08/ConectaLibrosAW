@@ -9,9 +9,9 @@
     </div>
 
     <div>
-        <p>
+        <p class="btn-agregar">
 
-            @Html.ActionLink("+ Agregar Libreria", "Agregar", null, new { @class = "btn btn-primary" })
+            @Html.ActionLink("+ Agregar Libreria", "Agregar", null, new { @class = "btn" })
         </p>
     </div>
 </div>
@@ -26,7 +26,9 @@
         
         
         
-        <th></th>
+        <th>
+            @("Acciones")
+        </th>
     </tr>
 
 @foreach (var item in Model) {
@@ -41,9 +43,9 @@
         
        
         <td>
-            @Html.ActionLink("Consultar", "Consultar", new { pRut= item.RUT }, new { @class = "btn btn-success" }) 
-            @Html.ActionLink("Modificar", "Modificar", new { pRut = item.RUT }, new { @class = "btn btn-info" }) 
-            @Html.ActionLink("Delete", "Delete", new { pRut = item.RUT }, new { @class = "btn btn-danger" })
+            @Html.ActionLink("Consultar", "Consultar", new { pRut= item.RUT }, new { @class = "btn btn-consultar" }) 
+            @Html.ActionLink("Modificar", "Modificar", new { pRut = item.RUT }, new { @class = "btn btn-modificar" }) 
+            @Html.ActionLink("Eliminar", "Eliminar", new { pRut = item.RUT }, new { @class = "btn btn-eliminar" })
         </td>
     </tr>
 }

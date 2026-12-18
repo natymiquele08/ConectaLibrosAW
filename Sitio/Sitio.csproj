@@ -120,6 +120,13 @@
     <Content Include="Views\Libreria\Listado.cshtml" />
     <Content Include="Views\Libreria\Agregar.cshtml" />
     <Content Include="Views\Libreria\Modificar.cshtml" />
+    <Content Include="Views\Libreria\Consultar.cshtml" />
+    <Content Include="Views\Libreria\Eliminar.cshtml" />
+    <Content Include="Views\Libro\Agregar.cshtml" />
+    <Content Include="Views\Editorial\Listado.cshtml" />
+    <Content Include="Views\Solicitud\Agregar.cshtml" />
+    <Content Include="Views\Editorial\LibrosEditorial.cshtml" />
+    <Content Include="Views\Editorial\SolicitudesXEditorial.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -130,9 +137,6 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Models\" />
-    <Folder Include="Views\Editorial\" />
-    <Folder Include="Views\Libro\" />
-    <Folder Include="Views\Solicitud\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\EntidadesCompartidas\EntidadesCompartidas.csproj">

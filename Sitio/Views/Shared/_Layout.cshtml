@@ -4,32 +4,51 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@ViewBag.Title  ConectaLibros</title>
-    <link href="~/Content/Site.css" rel="stylesheet" type="text/css" />
+
+
     <link href="~/Content/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/Site.css?v=4" rel="stylesheet" type="text/css" />
+
     <script src="~/Scripts/modernizr-2.6.2.js"></script>
 </head>
 <body>
-    <div class="navbar navbar-inverse navbar-fixed-top">
-        <div class="container">
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                @Html.ActionLink("Menu Principal", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
-                @Html.ActionLink("CRUD Autores", "Listado", "Autor", new { area = "" }, new { title = "Gestion de autores", @class = "navbar-brand" })
-                @Html.ActionLink("CRUD Librerias", "Listado", "Libreria", new { area = "" }, new { title = "Gestion de librerias", @class = "navbar-brand" })
-                @Html.ActionLink("Agregar Libro", "Listado", "Libro", new { area = "" }, new { title = "Gestion de libros", @class = "navbar-brand" })
-                @Html.ActionLink("Agregar Solicitud", "Listado", "Solicitud", new { area = "" }, new { title = "Gestion de libros", @class = "navbar-brand" })
-                @Html.ActionLink("Listado de Editoriales", "Listado", "Editoriales", new { area = "" }, new { title = "Gestion de libros", @class = "navbar-brand" })
+    <!--PENDIENTE ESTILOOOS:-->
+    <div class="barra-superior navbar-fixed-top">
+        
+            
 
-            </div>
-            <div class="navbar-collapse collapse">
-                <ul class="nav navbar-nav">
+                <ul class="nav-tabs">
+
+                    <li class="@(ViewContext.RouteData.Values["controller"].ToString() == "Home" ? "active" : "")">
+                        @Html.ActionLink("Inicio", "Index", "Home")
+                    </li>
+
+                    <li class="@(ViewContext.RouteData.Values["controller"].ToString() == "Autor" ? "active" : "")">
+                        @Html.ActionLink("CRUD Autores", "Listado", "Autor")
+                    </li>
+
+                    <li class="@(ViewContext.RouteData.Values["controller"].ToString() == "Libreria" ? "active" : "")">
+                        @Html.ActionLink("CRUD Librerias", "Listado", "Libreria")
+                    </li>
+
+                    <li class="@(ViewContext.RouteData.Values["controller"].ToString() == "Libro" ? "active" : "")">
+                        @Html.ActionLink("Agregar libro", "Agregar", "Libro")
+                    </li>
+
+                    <li class="@(ViewContext.RouteData.Values["controller"].ToString() == "Solicitud" ? "active" : "")">
+                        @Html.ActionLink("Agregar solicitudes", "Agregar", "Solicitud")
+                    </li>
+
+                    <li class="@(ViewContext.RouteData.Values["controller"].ToString() =="Editorial" ? "active" : "")">
+                        @Html.ActionLink("Listado editoriales", "Listado", "Editorial")
+                    </li>
+
                 </ul>
-            </div>
-        </div>
+
+            
+
+            
+
     </div>
 
     <div class="container body-content">

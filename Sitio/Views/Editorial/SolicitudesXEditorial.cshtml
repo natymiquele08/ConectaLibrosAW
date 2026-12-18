@@ -1,0 +1,58 @@
+﻿@model IEnumerable<EntidadesCompartidas.Solicitud>
+
+
+<h2>Solicitudes de @ViewBag.NombreEditorial</h2>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="container-msjError">
+        <p class="msj-error">@ViewBag.Mensaje</p>
+    </div>
+}
+
+
+<p>@Html.ActionLink("Volver a las editoriales", "Listado", "Editoria", new { @class = "btn btn-volverListado" })</p>
+
+@if (Model.Any()) { 
+    <table class="table">
+        <tr>
+            <!--Agrego el ID de las solicitudes-->
+            <th>
+                @Html.DisplayNameFor(model => model.ID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaEntrega)
+            </th>
+            <th>
+                @("Cantidades solicitadas: ")
+            </th>
+
+            <!--Agrego los libros de las solicitudes-->
+
+            <th>
+                @("Libros solicitados")
+            </th>
+
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ID)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.FechaEntrega)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Cantidad)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Libro_Solicitud.NombreLibro)
+                </td>
+
+            </tr>
+        }
+
+    </table>
+}

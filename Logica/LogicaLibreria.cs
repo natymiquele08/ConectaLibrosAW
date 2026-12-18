@@ -37,6 +37,15 @@ namespace Logica
                 PersistenciaLibreria.Modificar(pLibreria);
         }
 
+        public static void Eliminar(Libreria pLibreria)
+        {
+            if (pLibreria is null)
+                throw new Exception("Debe indicar una libreria para eliminar");
+            else
+                PersistenciaLibreria.Eliminar(pLibreria);
+        }
+
+
 
     }
 

@@ -121,5 +121,40 @@ namespace Sitio.Controllers
                 return View(pLibreria);
             }
         }
+
+        //eliminar libreria
+        [HttpGet]
+        public ActionResult Eliminar(string pRut = null)
+        {
+            try
+            {
+                if (pRut == null || pRut == "")
+                    return RedirectToAction("Listado");
+
+                return View(BuscarLibreria(pRut));
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Mensaje = ex.Message;
+                return View(new Libreria());
+            }
+        }
+
+        [HttpPost]
+        public ActionResult Eliminar(Libreria pLibreria)
+        {
+            try
+            {
+                LogicaLibreria.Eliminar(pLibreria);
+                return RedirectToAction("Listado");
+            }
+            catch (Exception ex)
+            {
+                ViewBag.Mensaje = ex.Message;
+                return View(pLibreria);
+            }
+        }
+
+
     }
 }

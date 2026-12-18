@@ -1,11 +1,12 @@
 ﻿@model EntidadesCompartidas.Autor
 
 
-<h2>Eliminar</h2>
+<h2>Eliminar autor</h2>
 <p>@ViewBag.Mensaje</p>
-<p class="btn btn">@Html.ActionLink("Volver al listado", "Listado")</p>
+<p>@Html.ActionLink("Volver al listado", "Listado", null, new { @class = "btn btn-volverListado" })</p>
 
-<h4 style="color: rgb(174, 4, 4)">Estas seguro de que quieres eliminar este autor?</h4>
+
+<h4 style="color: #B42318">¿Está seguro que desea eliminar este autor?</h4>
 <div>
 
     <hr />
@@ -42,8 +43,9 @@
         @Html.HiddenFor(model => model.CodigoInternoAutor)
 
         <div class="form-actions no-color">
-            <input type="submit" value="Eliminar" class="btn btn-danger" />
+            <input type="submit" value="Eliminar" class="btn btn-eliminar" />
 
         </div>
     }
+
 </div>
