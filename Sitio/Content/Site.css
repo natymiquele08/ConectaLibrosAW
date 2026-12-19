@@ -149,7 +149,13 @@ textarea {
     margin: 0px 10px 0px 10px;
 }
 
-
+.btn-verSol {
+    background-color: #E8F0EA;
+    color: #286454;
+    border-radius: 8px;
+    margin: 0 15px 0 0;
+    border: solid 1px;
+}
 /*boton de volver al listado (aplica a todos)*/
 .btn-volverListado {
     background-color: #E8F0EA;

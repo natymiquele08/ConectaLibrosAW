@@ -20,7 +20,7 @@ namespace Persistencia
             oComando.CommandType = CommandType.StoredProcedure;
 
             oComando.Parameters.Add("@ISBNLibro", SqlDbType.VarChar, 13).Value = pLibro.ISBN;
-            oComando.Parameters.Add("@NombreL", SqlDbType.VarChar, 20).Value = pLibro.NombreLibro;
+            oComando.Parameters.Add("@NombreL", SqlDbType.VarChar, 30).Value = pLibro.NombreLibro;
             oComando.Parameters.Add("@Resena", SqlDbType.VarChar, 100).Value = pLibro.Resenia;
             oComando.Parameters.Add("@Genero", SqlDbType.VarChar, 30).Value = pLibro.Genero;
             oComando.Parameters.Add("@StockActual", SqlDbType.Int).Value = pLibro.StockActual;

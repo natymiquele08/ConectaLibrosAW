@@ -20,6 +20,6 @@ namespace Logica
             return PersistenciaSolicitud.Agregar(pSolicitud);
         }
 
-        //agregar
+        
     }
 }

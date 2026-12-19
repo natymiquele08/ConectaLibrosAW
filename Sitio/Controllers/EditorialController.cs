@@ -64,7 +64,7 @@ namespace Sitio.Controllers
         }
 
         //Listado de solicitudes por editorial
-        //TERMINAR CONTROLLER
+        
         public ActionResult SolicitudesXEditorial(string nombreEditorial = null)
         {
             List<Solicitud> lista = new List<Solicitud>();

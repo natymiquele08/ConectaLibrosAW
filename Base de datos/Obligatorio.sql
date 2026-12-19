@@ -28,9 +28,9 @@ go
 
 CREATE TABLE Editoriales
 (
-	NombreEditorial varchar(20) primary key,
-	DireccionE varchar(20) not null,
-	CiudadE varchar(20) not null, 
+	NombreEditorial varchar(30) primary key,
+	DireccionE varchar(40) not null,
+	CiudadE varchar(40) not null, 
 	Antiguedad int not null
 
 )
@@ -44,7 +44,7 @@ CREATE TABLE Libros
 	Genero varchar(30) not null,
 	StockActual int not null,
 	CodigoInternoAutor varchar(10) not null foreign key references Autores(CodigoInternoAutor),
-	NombreEditorial varchar(20) not null foreign key references Editoriales (NombreEditorial)
+	NombreEditorial varchar(30) not null foreign key references Editoriales (NombreEditorial)
 
 )
 go
@@ -86,7 +86,19 @@ INSERT INTO Editoriales (NombreEditorial, DireccionE, CiudadE, Antiguedad) VALUE
 ('Editorial En Papel', 'Av. Principal 2569', 'Minas', 35),
 ('Debolsillo', '18 de Julio 1420', 'Montevideo', 20),
 ('Salamandra', 'Plaza Indep 810', 'Montevideo', 15),
-('Planeta Uruguay', 'Av. Brasil 2901', 'Montevideo', 40);
+('Planeta Uruguay', 'Av. Brasil 2901', 'Montevideo', 40),
+('Alfaguara', '18 de Julio 1150', 'Montevideo', 28),
+('Sudamericana', 'Av. Italia 2240', 'Montevideo', 32),
+('Siglo XXI', 'Bvar. Artigas 1500', 'Montevideo', 25),
+('Fondo Cultura', 'Constituyente 1800', 'Montevideo', 38),
+('Ediciones B', 'Colonia 1340', 'Montevideo', 22),
+('Trillas', 'Sarandi 520', 'Montevideo', 19),
+('Norma', 'Agraciada 1900', 'Montevideo', 27),
+('Anagrama', '25 de Mayo 610', 'Montevideo', 18),
+('Tusquets', 'Maldonado 1210', 'Montevideo', 14),
+('Siruela', 'Treinta y Tres 900', 'Maldonado', 12),
+('Banda Oriental', 'Yi 1364', 'Montevideo', 45);
+
 
 -- 3. LIBRERÍAS (RUT de 12 dígitos numéricos)
 INSERT INTO Librerias (RUTLibrerias, NombreLibreria, DireccionL, CiudadL, Telefono) VALUES
@@ -100,7 +112,18 @@ INSERT INTO Libros (ISBNLibro, NombreL, Resena, Genero, StockActual, CodigoInter
 ('11225588', 'Libro Azul', 'Cuento infantil ilustrado', 'Infantil', 50, 'AR1002', 'Editorial En Papel'),
 ('978030774', 'El Resplandor', 'Novela de terror psicologico', 'Terror', 15, 'SK1947', 'Debolsillo'),
 ('978847888', 'Harry Potter 1', 'Un nino descubre que es mago', 'Fantasia', 30, 'JK1965', 'Salamandra'),
-('978987738', 'Nuestra Parte Noche', 'Novela de terror y sectas', 'Terror', 10, 'MG1975', 'Planeta Uruguay');
+('978987738', 'Nuestra Parte Noche', 'Novela de terror y sectas', 'Terror', 10, 'MG1975', 'Planeta Uruguay'),
+('978842041', 'Rayuela', 'Novela experimental clasica', 'Ficcion', 20, 'PR1990', 'Alfaguara'),
+('978950075', 'Ficciones', 'Coleccion de cuentos fantasticos', 'Ficcion', 18, 'PR1990', 'Sudamericana'),
+('978607030', 'El Laberinto', 'Ensayo sobre cultura y sociedad', 'Ensayo', 12, 'PR1990', 'Siglo XXI'),
+('978968160', 'Pedro Paramo', 'Novela sobre un pueblo fantasma', 'Ficcion', 25, 'MG1975', 'Fondo Cultura'),
+('978846666', 'La Sombra del Viento', 'Misterio en la Barcelona antigua', 'Misterio', 14, 'AR1002', 'Ediciones B'),
+('978607170', 'Aprendiendo SQL', 'Guia practica de bases de datos', 'Educacion', 30, 'PR1990', 'Trillas'),
+('978958450', 'Cuentos de la Selva', 'Historias de animales y naturaleza', 'Infantil', 22, 'JK1965', 'Norma'),
+('978843397', 'El Extranjero', 'Novela filosofica y existencial', 'Ficcion', 10, 'SK1947', 'Anagrama'),
+('978849066', 'El Amor en los Tiempos', 'Historia de amor a lo largo de anos', 'Romance', 16, 'AR1002', 'Tusquets'),
+('978841620', 'La Historia Interminable', 'Un nino entra en un libro magico', 'Fantasia', 19, 'JK1965', 'Siruela'),
+('978997410', 'El Pozo', 'Novela corta uruguaya clasica', 'Ficcion', 20, 'MG1975', 'Banda Oriental');
 
 -- 5. SOLICITUDES (Se omite FechaA para que use DEFAULT GETDATE(), FechaEntrega a futuro)
 INSERT INTO Solicitudes (FechaEntrega, CantUnidadesSol, RUTLibrerias, ISBNLibro) VALUES
@@ -253,7 +276,7 @@ go
 
 --BuscarEditorial
 create or alter proc BuscarEditorial
-@NombreEditorial varchar(20)
+@NombreEditorial varchar(30)
 as
 begin
 	select * from Editoriales where NombreEditorial = @NombreEditorial
@@ -267,7 +290,7 @@ go
 
 --Libros de las editoriales
 create or alter proc LibrosEditoriales
-@NombreEditorial  varchar(20)
+@NombreEditorial  varchar(30)
 as
 begin
 	select *
@@ -285,7 +308,7 @@ go
 
 -- Listar solicitudes por Editoriales
 create or alter proc ListadoSolicitudesXEditoriales
-@NombreEditorial varchar(20)
+@NombreEditorial varchar(30)
 as
 begin
 	select Solicitudes.*
@@ -430,7 +453,7 @@ go
 
 --C) Agregar LIBRO
 create or alter proc AgregarLibro
-@ISBNLibro varchar(13) , @NombreL varchar(30) , @Resena varchar(100) , @Genero varchar(30) , @StockActual int , @CodigoInternoAutor varchar(10), @NombreEditorial varchar(20) 
+@ISBNLibro varchar(13) , @NombreL varchar(30) , @Resena varchar(100) , @Genero varchar(30) , @StockActual int , @CodigoInternoAutor varchar(10), @NombreEditorial varchar(30) 
 as
 begin
 

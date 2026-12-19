@@ -38,7 +38,7 @@
                     @Html.DisplayFor(modelItem => item.ID)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.FechaEntrega)
+                    @string.Format("{0:dd/MM/yyyy}", item.FechaEntrega)
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.Cantidad)
