@@ -25,7 +25,7 @@ namespace Persistencia
             oComando.Parameters.Add("@Genero", SqlDbType.VarChar, 30).Value = pLibro.Genero;
             oComando.Parameters.Add("@StockActual", SqlDbType.Int).Value = pLibro.StockActual;
             oComando.Parameters.Add("@CodigoInternoAutor", SqlDbType.VarChar, 10).Value = pLibro.Aut.CodigoInternoAutor;
-            oComando.Parameters.Add("@NombreEditorial", SqlDbType.VarChar, 20).Value = pLibro.Edi.NombreEditorial;
+            oComando.Parameters.Add("@NombreEditorial", SqlDbType.VarChar, 30).Value = pLibro.Edi.NombreEditorial;
 
             SqlParameter oRetorno = new SqlParameter("@Retorno", SqlDbType.Int);
             oRetorno.Direction = ParameterDirection.ReturnValue;

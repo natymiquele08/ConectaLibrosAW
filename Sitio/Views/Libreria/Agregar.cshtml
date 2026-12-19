@@ -25,7 +25,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.RUT, htmlAttributes: new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.EditorFor(model => model.RUT, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.EditorFor(model => model.RUT, new { htmlAttributes = new { @class = "form-control", placeholder = "RUT (12 dígitos)" } })
 
             </div>
         </div>

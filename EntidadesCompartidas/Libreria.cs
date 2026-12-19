@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace EntidadesCompartidas
@@ -29,8 +30,8 @@ namespace EntidadesCompartidas
         //validar
         public void Validar()
         {
-            if (string.IsNullOrEmpty(RUT) || RUT.Length != 12)
-                throw new Exception("El RUT no puede ser nulo o vacio y debe tener 12 digitos");
+            if (string.IsNullOrWhiteSpace(RUT) || !Regex.IsMatch(RUT, "^[0-9]{12}$"))
+                throw new Exception("El RUT debe tener exactamente 12 digitos");
             if (string.IsNullOrEmpty(NombreLibreria))
                 throw new Exception("El nombre de la libreria no puede ser nulo o vacio");
             if (string.IsNullOrEmpty(DireccionLibreria))

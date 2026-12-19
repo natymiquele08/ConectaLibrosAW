@@ -34,7 +34,7 @@ namespace EntidadesCompartidas
         public void Validar()
         {
             if (string.IsNullOrEmpty(ISBN))
-                throw new Exception("El ISBN no puede ser nulo o vacio");
+                throw new Exception("El ISBN no puede ser nulo o vacio"); 
             if (string.IsNullOrEmpty(NombreLibro))
                 throw new Exception("El nombre del libro no puede ser nulo o vacio");
             if (string.IsNullOrEmpty(Resenia))

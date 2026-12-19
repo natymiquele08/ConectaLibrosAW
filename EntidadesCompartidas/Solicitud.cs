@@ -42,8 +42,7 @@ namespace EntidadesCompartidas
                 throw new Exception("La fecha de entrega debe ser al menos 24 horas posterior a la solicitud");
             if (Cantidad <= 0)
                 throw new Exception("La cantidad debe ser mayor a cero");
-            if (Libro_Solicitud.StockActual <= 0)
-                throw new Exception("El libro seleccionado no tiene stock disponible");
+            
             
         }
     }
